@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#36383B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SistemasOperativos" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>UTN - Sistemas Operativos</title>
+  <link id="app-icon-link" rel="icon" type="image/svg+xml" />
+  <link id="apple-icon-link" rel="apple-touch-icon" />
+  <link id="manifest-link" rel="manifest" />
+  <style>
+    :root {
+      --dark-bg: #36383B;
+      --dark-card: #2C2E31;
+      --page-bg: #EFEFEF;
+      --card-bg: #FFFFFF;
+      --orange: #E89634;
+      --orange-dark: #D48120;
+      --orange-soft: #F7E8D4;
+      --orange-tint: #FEF6EB;
+      --red: #F43628;
+      --red-soft: #FBEAEA;
+      --green: #38C858;
+      --green-soft: #E5F6E9;
+      --blue-accent: #2185D0;
+      --yellow-bg: #FEF5D9;
+      --yellow-border: #F5B041;
+      --text-main: #222428;
+      --text-sub: #555961;
+      --text-muted: #7C818B;
+      --border-light: #DFDFE2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Roboto", "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--page-bg);
+      color: var(--text-main);
+      user-select: none;
+    }
+
+    .app-container {
+      height: 100dvh;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: var(--page-bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .screen {
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= 1. SPLASH SCREEN ================= */
+    .splash-screen {
+      background-color: var(--dark-bg);
+      color: #FFFFFF;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(32px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom)) 24px;
+      text-align: center;
+    }
+
+    .splash-center {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .splash-title {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--orange);
+      margin-top: 18px;
+      letter-spacing: 0.2px;
+    }
+
+    .splash-subtitle {
+      font-size: 13px;
+      color: #E2E4E8;
+      margin-top: 6px;
+      line-height: 1.4;
+      max-width: 260px;
+    }
+
+    .dino-404 {
+      margin-top: 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .splash-footer {
+      font-size: 12px;
+      color: #B8BCC4;
+      letter-spacing: 0.3px;
+    }
+
+    /* ================= ENCABEZADO OSCURO REDONDEADO ================= */
+    .top-header {
+      background-color: var(--dark-bg);
+      color: #FFFFFF;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      padding: calc(18px + env(safe-area-inset-top)) 20px 24px 20px;
+      text-align: center;
+      position: relative;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .back-circle {
+      position: absolute;
+      left: 16px;
+      top: calc(16px + env(safe-area-inset-top));
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: none;
+      color: var(--orange);
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .header-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--orange);
+      margin-top: 14px;
+    }
+
+    .header-desc {
+      font-size: 12.5px;
+      color: #E5E7EB;
+      margin-top: 6px;
+      line-height: 1.4;
+      max-width: 310px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .screen-body {
+      flex: 1;
+      padding: 18px 18px calc(18px + env(safe-area-inset-bottom)) 18px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    /* ================= 2. REGISTRO ================= */
+    .form-card {
+      background: #F7F7F7;
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #2B2D31;
+      margin-bottom: 6px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid #BDBEC2;
+      background: #F3F3F3;
+      padding: 0 38px 0 12px;
+      font-size: 13.5px;
+      color: #222428;
+      outline: none;
+      user-select: text;
+    }
+
+    .input-wrap input:focus {
+      border-color: var(--orange);
+      background: #FFFFFF;
+    }
+
+    .input-icon {
+      position: absolute;
+      right: 12px;
+      color: #4B5563;
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .btn-orange-full {
+      width: 100%;
+      height: 48px;
+      border-radius: 10px;
+      border: 1px solid #8A5A1E;
+      background: #F2A03D;
+      color: #1F2329;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+
+    .btn-orange-full:active {
+      transform: scale(0.99);
+    }
+
+    .error-msg {
+      font-size: 12px;
+      color: var(--red);
+      text-align: center;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    /* ================= 3. SALA DE ESPERA ================= */
+    .legajo-banner {
+      text-align: center;
+      font-size: 17px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 12px;
+    }
+
+    .illustration-box {
+      display: flex;
+      justify-content: center;
+      margin: 4px 0 14px 0;
+    }
+
+    .warning-box {
+      background: var(--yellow-bg);
+      border-left: 4px solid var(--yellow-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      margin-bottom: 14px;
+    }
+
+    .warning-tri {
+      color: #E69500;
+      font-size: 18px;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .warning-text {
+      font-size: 12px;
+      line-height: 1.45;
+      color: #5C584E;
+    }
+
+    .loading-card {
+      background: #F4F4F4;
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .loading-card h4 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    .loading-card p {
+      font-size: 12.5px;
+      color: #6B7280;
+      margin-top: 3px;
+    }
+
+    /* ================= 4. ESTADO DE CONEXIÓN ================= */
+    .big-action-btn {
+      width: 100%;
+      min-height: 78px;
+      border-radius: 12px;
+      border: none;
+      color: #FFFFFF;
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+      padding: 14px 16px;
+      line-height: 1.25;
+      margin-top: 8px;
+    }
+
+    .big-red {
+      background: var(--red);
+    }
+
+    .big-green {
+      background: var(--green);
+    }
+
+    .status-pill {
+      margin-top: 14px;
+      border-radius: 8px;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .pill-red {
+      background: var(--red-soft);
+      border: 1px solid #F3C6C3;
+      color: var(--red);
+    }
+
+    .pill-green {
+      background: var(--green-soft);
+      border: 1px solid #BDE5C6;
+      color: #2E9E47;
+    }
+
+    .pill-dot {
+      position: absolute;
+      left: 12px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .dot-red { background: var(--red); }
+    .dot-green { background: #2E9E47; }
+
+    .instructions-card {
+      margin-top: 14px;
+      background: var(--yellow-bg);
+      border-left: 4px solid var(--yellow-border);
+      border-radius: 12px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .instructions-card .tri-big {
+      font-size: 26px;
+      color: #E69500;
+      margin-bottom: 8px;
+    }
+
+    .instructions-card h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 8px;
+    }
+
+    .instructions-card p {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #5C584E;
+    }
+
+    .btn-bottom-outline {
+      margin-top: auto;
+      width: 100%;
+      height: 46px;
+      border-radius: 10px;
+      border: 1px solid #9CA3AF;
+      background: #F3F3F3;
+      color: #6B7280;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: not-allowed;
+    }
+
+    .btn-bottom-outline.ready {
+      background: var(--orange);
+      border-color: var(--orange-dark);
+      color: #FFFFFF;
+      cursor: pointer;
+    }
+
+    /* ================= 5. EXAMEN (QUIZ) ================= */
+    .quiz-header {
+      background-color: var(--dark-bg);
+      color: #FFFFFF;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      padding: calc(14px + env(safe-area-inset-top)) 18px 20px 18px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .quiz-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .timer-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--orange);
+      background: rgba(232, 150, 52, 0.12);
+      border-radius: 10px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .timer-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: var(--dark-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .offline-badge {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #F3F4F6;
+    }
+
+    .offline-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .progress-label {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #F3F4F6;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #FFFFFF;
+      border-radius: 999px;
+      padding: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--orange);
+      border-radius: 999px;
+      width: 5%;
+      transition: width 0.25s ease;
+    }
+
+    .quiz-body {
+      flex: 1;
+      padding: 16px 16px calc(16px + env(safe-area-inset-bottom)) 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .quiz-outer-frame {
+      flex: 1;
+      background: var(--orange-soft);
+      border: 1.5px solid #2C2E31;
+      border-radius: 18px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .quiz-inner-card {
+      flex: 1;
+      background: #F9F8F7;
+      border-radius: 12px;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .quiz-question-title {
+      text-align: center;
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: #222428;
+      margin-bottom: 14px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-opt-btn {
+      width: 100%;
+      text-align: left;
+      background: #F4F4F4;
+      border: 1.5px solid #E2E2E5;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.38;
+      color: #374151;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .quiz-opt-btn:active {
+      transform: scale(0.99);
+    }
+
+    .quiz-opt-btn.selected {
+      background: #FEF3E2;
+      border-color: var(--orange);
+      color: #1F2329;
+      font-weight: 600;
+      box-shadow: 0 1px 5px rgba(232, 150, 52, 0.22);
+    }
+
+    .quiz-controls-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .quiz-nav-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-ant {
+      height: 40px;
+      border-radius: 9px;
+      border: 1px solid #9CA3AF;
+      background: #E5E7EB;
+      color: #4B5563;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-ant:disabled {
+      color: #9CA3AF;
+      border-color: #C4C7CE;
+      cursor: default;
+    }
+
+    .btn-sig {
+      height: 40px;
+      border-radius: 9px;
+      border: 1.5px solid var(--orange);
+      background: #FFFFFF;
+      color: var(--orange);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-sig:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .btn-finish-eval {
+      width: 100%;
+      height: 46px;
+      border-radius: 10px;
+      border: none;
+      background: var(--orange);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(232, 150, 52, 0.32);
+    }
+
+    .btn-finish-eval:hover {
+      background: var(--orange-dark);
+    }
+
+    /* ================= 6. ENVIANDO RESPUESTAS ================= */
+    .sync-card {
+      margin-top: 14px;
+      background: #FFFFFF;
+      border-left: 4px solid var(--blue-accent);
+      border-radius: 12px;
+      padding: 15px 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .sync-card h4 {
+      text-align: center;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #222428;
+      margin-bottom: 8px;
+    }
+
+    .sync-card p {
+      font-size: 12.5px;
+      line-height: 1.42;
+      color: #4B5563;
+      margin-bottom: 10px;
+    }
+
+    .sync-status-line {
+      font-size: 12.5px;
+      color: #374151;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .summary-box {
+      margin-top: 14px;
+      background: #F4F4F4;
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .summary-box h4 {
+      text-align: center;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 10px;
+    }
+
+    .summary-box p {
+      font-size: 12.5px;
+      color: #555961;
+      line-height: 1.6;
+    }
+
+    .sent-success-block {
+      margin-top: 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sent-success-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #222428;
+    }
+
+    .check-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: #7CB342;
+      color: #FFFFFF;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sent-sub {
+      font-size: 13px;
+      color: #555961;
+    }
+
+    .sent-redirect {
+      font-size: 12px;
+      color: #6B7280;
+      margin-top: 4px;
+    }
+
+    /* Modal Resultados Finales tras Redirección */
+    .results-card {
+      margin-top: 12px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 18px 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+      text-align: center;
+    }
+
+    .results-score {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--orange);
+      margin: 8px 0;
+    }
+
+    .review-list {
+      margin-top: 14px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 44dvh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .review-item {
+      background: #F8F9FA;
+      border-radius: 10px;
+      padding: 10px 12px;
+      border-left: 4px solid #9CA3AF;
+      font-size: 12.5px;
+    }
+
+    .review-item.ok { border-left-color: var(--green); }
+    .review-item.bad { border-left-color: var(--red); }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- PANTALLA 1: SPLASH -->
+    <section id="screen-splash" class="screen splash-screen">
+      <div class="splash-center">
+        <svg width="108" height="86" viewBox="0 0 120 96" aria-hidden="true">
+          <path d="M88 22 C102 36, 98 64, 78 76 C58 88, 28 84, 18 66 C8 48, 18 24, 40 16 C60 8, 78 12, 88 22 Z" fill="none" stroke="#E89634" stroke-width="11" stroke-linecap="round"/>
+          <rect x="34" y="26" width="52" height="36" rx="4" fill="#E5E7EB"/>
+          <path d="M72 44 C61 44, 53 47, 49 50 C55 53, 64 53, 74 50 Z" fill="#E89634"/>
+        </svg>
+        <div class="splash-title">UTN - Sistemas Operativos</div>
+        <div class="splash-subtitle">Facultad Regional Tucumán - Sistemas Operativos</div>
+
+        <div class="dino-404">
+          <svg width="190" height="72" viewBox="0 0 220 84" aria-hidden="true">
+            <!-- Nubes -->
+            <path d="M62 18 h16 v4 h6 v4 h-28 v-4 h6 z" fill="none" stroke="#9A7242" stroke-width="1.5"/>
+            <path d="M138 24 h18 v4 h8 v4 h-34 v-4 h8 z" fill="none" stroke="#9A7242" stroke-width="1.5"/>
+            <!-- Dino pixel -->
+            <path d="M36 16 h14 v10 h-6 v3 h6 v3 h-10 v6 h4 v4 h-4 v6 h-4 v-4 h-4 v4 h-4 v-10 h-4 v-6 h4 v-4 h4 v-12 z" fill="#E89634"/>
+            <rect x="40" y="19" width="2" height="2" fill="#36383B"/>
+            <!-- 4 0 4 -->
+            <path d="M26 52 v12 h12 v8 h5 v-20 h-5 v8 h-7 v-8 z" fill="#E89634"/>
+            <path d="M98 52 h14 v20 h-14 z M103 56 v12 h4 v-12 z" fill="#E89634"/>
+            <!-- Línea suelo -->
+            <line x1="16" y1="73" x2="204" y2="73" stroke="#9A7242" stroke-width="2" stroke-dasharray="18 4 6 3"/>
+          </svg>
+        </div>
+      </div>
+      <div class="splash-footer">Verificando dispositivo...</div>
+    </section>
+
+    <!-- PANTALLA 2: REGISTRO -->
+    <section id="screen-registro" class="screen hidden">
+      <div class="top-header">
+        <button id="reg-back" class="back-circle" type="button">‹</button>
+        <div class="header-title">Registro</div>
+        <div class="header-desc">Completa estos datos para validar tu identidad y acceder al examen</div>
+      </div>
+      <div class="screen-body">
+        <div class="form-card">
+          <div class="field-group">
+            <label for="inp-codigo">Código del Examen:</label>
+            <div class="input-wrap">
+              <input id="inp-codigo" type="text" placeholder="1,2,3,4" value="3" />
+              <span class="input-icon">📝</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="inp-legajo">Legajo del Estudiante:</label>
+            <div class="input-wrap">
+              <input id="inp-legajo" type="text" placeholder="Ej: 44444, 12345, 67890" />
+              <span class="input-icon">👤</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="inp-legajo2">Confirmar Legajo del Estudiante:</label>
+            <div class="input-wrap">
+              <input id="inp-legajo2" type="text" placeholder="Repite el legajo" />
+              <span class="input-icon">👤</span>
+            </div>
+          </div>
+        </div>
+        <button id="btn-reg-continuar" class="btn-orange-full" type="button">Continuar</button>
+        <div id="reg-error" class="error-msg hidden"></div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: SALA DE ESPERA -->
+    <section id="screen-espera" class="screen hidden">
+      <div class="top-header">
+        <button id="esp-back" class="back-circle" type="button">‹</button>
+        <div class="header-title">Sala de Espera</div>
+        <div class="header-desc">El examen aun no ha comenzado</div>
+      </div>
+      <div class="screen-body">
+        <div id="esp-legajo-title" class="legajo-banner">Legajo: 44444</div>
+
+        <div class="illustration-box">
+          <svg width="175" height="145" viewBox="0 0 200 165" aria-hidden="true">
+            <path d="M55 25 C95 5, 155 20, 158 72 C161 124, 120 148, 72 142 C32 137, 25 90, 35 55 C40 38, 45 30, 55 25 Z" fill="#FDE01A"/>
+            <!-- Hojas de examen -->
+            <rect x="42" y="58" width="38" height="52" rx="3" transform="rotate(-12 42 58)" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.5"/>
+            <line x1="48" y1="68" x2="72" y2="63" stroke="#1E3A5F" stroke-width="2"/>
+            <line x1="50" y1="76" x2="74" y2="71" stroke="#9CA3AF" stroke-width="1.5"/>
+            <line x1="52" y1="84" x2="70" y2="80" stroke="#9CA3AF" stroke-width="1.5"/>
+            <!-- Burbuja engranajes -->
+            <rect x="96" y="22" width="34" height="24" rx="5" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.5"/>
+            <circle cx="109" cy="34" r="5" fill="none" stroke="#E89634" stroke-width="2"/>
+            <circle cx="119" cy="36" r="4" fill="none" stroke="#E89634" stroke-width="2"/>
+            <!-- Estudiante -->
+            <circle cx="114" cy="64" r="9" fill="#1E293B"/>
+            <path d="M104 76 L124 76 L128 104 L102 104 Z" fill="#E89634"/>
+            <path d="M104 104 L126 104 L124 138 L116 138 L114 114 L106 138 L98 138 Z" fill="#0F294A"/>
+            <!-- Mesa y silla -->
+            <line x1="84" y1="98" x2="122" y2="98" stroke="#1E3A5F" stroke-width="2.5"/>
+            <line x1="94" y1="98" x2="94" y2="142" stroke="#1E3A5F" stroke-width="2"/>
+            <line x1="128" y1="94" x2="128" y2="142" stroke="#1E3A5F" stroke-width="2"/>
+            <!-- Mochila -->
+            <rect x="134" y="114" width="22" height="28" rx="6" fill="#E89634" stroke="#1E3A5F" stroke-width="1.5"/>
+            <!-- Planta -->
+            <rect x="58" y="128" width="14" height="14" fill="#1E3A5F"/>
+            <path d="M65 128 Q58 115 52 118 Q60 122 65 128 Z" fill="#E89634"/>
+            <path d="M65 128 Q72 114 78 117 Q70 122 65 128 Z" fill="#E89634"/>
+            <line x1="25" y1="142" x2="175" y2="142" stroke="#1E3A5F" stroke-width="1.5"/>
+          </svg>
+        </div>
+
+        <div class="warning-box">
+          <span class="warning-tri">⚠️</span>
+          <div class="warning-text">
+            Importante: una vez que las preguntas se carguen en tu dispositivo, no será posible volver a obtenerlas. Cualquier intento adicional se considerará trampa.
+          </div>
+        </div>
+
+        <div class="loading-card">
+          <h4>Cargando examen...</h4>
+          <p id="esp-tema-text">Examen tema: 3</p>
+          <p id="esp-legajo-sub">Legajo: 44444</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 4: ESTADO DE CONEXIÓN -->
+    <section id="screen-conexion" class="screen hidden">
+      <div class="top-header">
+        <div class="header-title">Estado de Conexión</div>
+        <div class="header-desc">Verificando conectividad a internet y bluetooth</div>
+      </div>
+      <div class="screen-body">
+        <button id="btn-toggle-offline" class="big-action-btn big-red" type="button">
+          DESACTIVAR<br>INTERNET
+        </button>
+
+        <div id="conn-pill" class="status-pill pill-red">
+          <span id="conn-dot" class="pill-dot dot-red"></span>
+          <span id="conn-pill-text">Conectado (WiFi)</span>
+        </div>
+
+        <div class="instructions-card">
+          <div class="tri-big">⚠️</div>
+          <h4>Instrucciones</h4>
+          <p id="conn-inst-text">
+            Tienes conexión a internet activa. Para continuar al examen, debes desactivar WiFi y datos móviles. El botón estará deshabilitado mientras tengas internet.
+          </p>
+        </div>
+
+        <button id="btn-conn-continuar" class="btn-bottom-outline" type="button" disabled>
+          Desactiva internet para Continuar
+        </button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 5: EXAMEN (20 PREGUNTAS) -->
+    <section id="screen-quiz" class="screen hidden">
+      <div class="quiz-header">
+        <div class="quiz-top-row">
+          <div class="timer-pill">
+            <span class="timer-icon">🕒</span>
+            <span id="quiz-timer">20:00</span>
+          </div>
+          <div class="offline-badge">
+            <span class="offline-circle">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                <line x1="2" y1="2" x2="22" y2="22"/>
+              </svg>
+            </span>
+            <span>Offline</span>
+          </div>
+        </div>
+        <div id="quiz-progress-label" class="progress-label">Pregunta 1 de 20</div>
+        <div class="progress-track">
+          <div id="quiz-progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="quiz-body">
+        <div class="quiz-outer-frame">
+          <div class="quiz-inner-card">
+            <div>
+              <div id="quiz-q-title" class="quiz-question-title"></div>
+              <div id="quiz-options" class="quiz-options"></div>
+            </div>
+
+            <div class="quiz-controls-bottom">
+              <div class="quiz-nav-pair">
+                <button id="btn-quiz-ant" class="btn-ant" type="button">&lt; &nbsp;ANT</button>
+                <button id="btn-quiz-sig" class="btn-sig" type="button">SIG &nbsp;&gt;</button>
+              </div>
+              <button id="btn-quiz-finish" class="btn-finish-eval" type="button">Finalizar Evaluación</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 6: ENVIANDO RESPUESTAS (SIN CONEXIÓN -> CONECTADO) -->
+    <section id="screen-enviando" class="screen hidden">
+      <div class="top-header">
+        <div class="header-title">Enviando Respuestas</div>
+        <div class="header-desc">Sincronizando respuestas del examen</div>
+      </div>
+      <div class="screen-body">
+        <button id="btn-activar-internet" class="big-action-btn big-green" type="button">
+          ACTIVAR INTERNET
+        </button>
+
+        <div id="send-pill" class="status-pill pill-red">
+          <span id="send-dot" class="pill-dot dot-red"></span>
+          <span id="send-pill-text">Sin Conexión</span>
+        </div>
+
+        <div class="sync-card">
+          <h4>Activa internet para enviar las respuestas</h4>
+          <p>
+            Las respuestas se enviarán automáticamente una vez que detectemos conexión a internet. No es necesario presionar ningún botón.
+          </p>
+          <div id="sync-line-1" class="sync-status-line">
+            <span>⏳</span>
+            <span>Esperando conexión a internet...</span>
+          </div>
+          <div id="sync-line-2" class="sync-status-line">
+            <span>Estado: Preparando...</span>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <h4>Resumen del Examen</h4>
+          <p id="sum-examen">Examen: 3</p>
+          <p id="sum-estudiante">Estudiante: 44444</p>
+          <p id="sum-respuestas">Respuestas: 0</p>
+        </div>
+
+        <div id="sent-success-block" class="sent-success-block hidden">
+          <div class="sent-success-title">
+            <span class="check-badge">✓</span>
+            <span>Enviado Exitosamente</span>
+          </div>
+          <div class="sent-sub">Respuestas enviadas correctamente</div>
+          <div class="sent-redirect">Redirigiendo a resultados...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 7: RESULTADOS TRAS REDIRECCIÓN -->
+    <section id="screen-resultados" class="screen hidden">
+      <div class="top-header">
+        <div class="header-title">Resultados del Examen</div>
+        <div id="res-header-sub" class="header-desc">Legajo: 44444 • Examen tema: 3</div>
+      </div>
+      <div class="screen-body">
+        <div class="results-card">
+          <div style="font-size: 13px; color: #6B7280; font-weight: 600;">Puntaje Obtenido</div>
+          <div id="res-score" class="results-score">0 / 20</div>
+          <div id="res-detail" style="font-size: 13px; color: #4B5563;">Respuestas correctas sobre 20 preguntas</div>
+        </div>
+
+        <div id="review-list" class="review-list"></div>
+
+        <button id="btn-restart-all" class="btn-orange-full" type="button">Volver a rendir examen</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // Configurar ícono y manifiesto PWA
+    (function setupPWA() {
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <rect width="120" height="120" rx="28" fill="#36383B"/>
+        <path d="M88 36 C98 50, 95 75, 78 87 C61 99, 35 96, 25 79 C15 62, 23 38, 42 28 C59 20, 80 24, 88 36 Z" fill="none" stroke="#E89634" stroke-width="13" stroke-linecap="round"/>
+        <rect x="36" y="38" width="48" height="33" rx="4" fill="#E5E7EB"/>
+        <path d="M68 54 C59 54, 53 56, 50 59 C55 61, 63 61, 70 59 Z" fill="#E89634"/>
+      </svg>`;
+      const uri = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(iconSvg);
+      document.getElementById("app-icon-link").href = uri;
+      document.getElementById("apple-icon-link").href = uri;
+
+      const manifest = {
+        name: "UTN - Sistemas Operativos",
+        short_name: "SistemasOperativos",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#36383B",
+        theme_color: "#36383B",
+        icons: [{ src: uri, sizes: "512x512", type: "image/svg+xml" }]
+      };
+      document.getElementById("manifest-link").href =
+        "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
+    })();
+
+    // Banco de 20 preguntas de Silberschatz 7ª Ed. (Capítulos 9 al 13)
+    const QUESTIONS = [
+      // Cap. 9: Memoria Virtual
+      {
+        q: "¿Cuál es la principal ventaja de la paginación bajo demanda en un sistema operativo?",
+        options: [
+          "Elimina por completo la necesidad de utilizar espacio de intercambio (swap) en disco.",
+          "Permite ejecutar programas cuyo tamaño supera la memoria física disponible y reduce el tiempo de carga inicial.",
+          "Garantiza que nunca ocurran interrupciones por fallos de página durante la ejecución.",
+          "Evita que el hardware necesite una unidad de gestión de memoria (MMU)."
+        ],
+        correct: 1
+      },
+      {
+        q: "¿Qué secuencia ocurre cuando un proceso intenta acceder a una página marcada como no válida (v/i = i) en su tabla de páginas?",
+        options: [
+          "El hardware aborta inmediatamente el proceso por violación de segmento.",
+          "La MMU genera una excepción (trap) de fallo de página hacia el sistema operativo para cargarla desde disco.",
+          "La CPU ignora la instrucción y continúa con la siguiente dirección lógica.",
+          "El controlador DMA sobrescribe automáticamente el marco 0 de la RAM."
+        ],
+        correct: 1
+      },
+      {
+        q: "¿En qué consiste la anomalía de Belady observada en algunos algoritmos de sustitución de páginas?",
+        options: [
+          "La tasa de fallos de página aumenta al incrementar el número de marcos físicos asignados a un proceso.",
+          "El algoritmo LRU consume menos ciclos de CPU que el algoritmo FIFO sin soporte hardware.",
+          "Todas las páginas sucias se escriben en disco aunque no hayan sido modificadas.",
+          "La memoria virtual se vuelve más rápida que la memoria caché L1."
+        ],
+        correct: 0
+      },
+      {
+        q: "¿Qué fenómeno se produce cuando un proceso pasa más tiempo paginando (entrando y sacando páginas de disco) que ejecutando instrucciones?",
+        options: [
+          "Fragmentación externa.",
+          "Sobrepaginación (thrashing).",
+          "Inversión de prioridades.",
+          "Compactación de memoria."
+        ],
+        correct: 1
+      },
+      // Cap. 10: Interfaz del Sistema de Archivos
+      {
+        q: "¿Qué estructura almacena los metadatos de un archivo (propietario, permisos, tamaño y ubicación de bloques) en sistemas tipo UNIX?",
+        options: [
+          "El bloque de arranque (boot block).",
+          "El nodo-i (inodo) o Bloque de Control de Archivo (FCB).",
+          "El registro de instrucciones de la CPU.",
+          "La cola de planificación a largo plazo."
+        ],
+        correct: 1
+      },
+      {
+        q: "¿Cuál es la diferencia fundamental entre el acceso secuencial y el acceso directo (relativo) a un archivo?",
+        options: [
+          "El acceso secuencial solo funciona en memorias RAM y el directo en cintas magnéticas.",
+          "El acceso secuencial procesa registros en orden uno tras otro, mientras que el acceso directo permite saltar a cualquier bloque n inmediatamente.",
+          "El acceso directo no requiere abrir el archivo previamente con open().",
+          "El acceso secuencial impide operaciones de escritura."
+        ],
+        correct: 1
+      },
+      {
+        q: "¿Qué ventaja ofrece una estructura de directorios en forma de grafo acíclico frente a una estructura de árbol estricto?",
+        options: [
+          "Permite compartir un mismo archivo o subdirectorio entre varios usuarios mediante enlaces (links) sin duplicar los datos.",
+          "Elimina la necesidad de tener rutas absolutas y relativas.",
+          "Impide borrar cualquier archivo creado por el usuario administrador.",
+          "Reduce el tamaño de cada sector físico del disco a 64 bytes."
+        ],
+        correct: 0
+      },
+      {
+        q: "¿Qué operación debe realizarse antes de que los archivos de una partición o dispositivo externo estén disponibles dentro del espacio de nombres del sistema?",
+        options: [
+          "Desfragmentación de tabla de páginas.",
+          "Montaje (mount) del sistema de archivos en un punto de montaje.",
+          "Intercambio (swapping) de procesos en espera.",
+          "Compilación del núcleo en modo usuario."
+        ],
+        correct: 1
+      },
+      // Cap. 11: Implementación de Sistemas de Archivos
+      {
+        q: "¿Qué información clave contiene el bloque de control de volumen (Superbloque en UNIX o Bloque de Control de Partición en NTFS)?",
+        options: [
+          "El código fuente de todas las aplicaciones de usuario instaladas.",
+          "El número de bloques de la partición, tamaño de bloque, conteo de bloques libres y punteros a FCB libres.",
+          "La tabla de vectores de interrupción de la placa base.",
+          "Los registros de estado de todos los hilos activos."
+        ],
+        correct: 1
+      },
+      {
+        q: "¿Qué problema principal de la asignación contigua y enlazada resuelve la asignación indexada de bloques?",
+        options: [
+          "Elimina por completo el uso de metadatos en disco.",
+          "Evita la fragmentación externa y permite acceso directo rápido sin recorrer cadenas de punteros en disco.",
+          "Garantiza que todos los archivos ocupen exactamente 1 byte.",
+          "Impide que crezca el tamaño de un archivo una vez creado."
+        ],
+        correct: 1
+      },
+      {
+        q: "En la gestión del espacio libre en disco mediante un vector o mapa de bits (bit map), ¿cómo se representa cada bloque?",
+        options: [
+          "Con un puntero de 64 bits hacia el bloque anterior.",
+          "Con un único bit (por ejemplo, 1 si está libre y 0 si está asignado).",
+          "Con el nombre completo del archivo propietario.",
+          "Con una entrada en la tabla de páginas invertida."
+        ],
+        correct: 1
+      },
+      {
+        q: "¿Cuál es el propósito principal de los sistemas de archivos con registro por diario (journaling) como NTFS o ext3/ext4?",
+        options: [
+          "Comprimir automáticamente todos los archivos multimedia.",
+          "Registrar los cambios de metadatos en un log secuencial antes de aplicarlos para garantizar coherencia y recuperación rápida tras un fallo.",
+          "Sustituir la memoria RAM principal por espacio en disco.",
+          "Bloquear el acceso remoto mediante protocolos de red."
+        ],
+        correct: 1
+      },
+      // Cap. 12: Estructura de Almacenamiento Masivo
+      {
+        q: "En un disco duro magnético tradicional, ¿qué es un cilindro?",
+        options: [
+          "Un único sector de 512 bytes ubicado en el borde exterior.",
+          "El conjunto de pistas que se encuentran en la misma posición radial a través de todas las superficies de los platos.",
+          "El motor encargado de girar el eje principal a 7200 RPM.",
+          "La memoria caché integrada dentro de la placa controladora."
+        ],
+        correct: 1
+      },
+      {
+        q: "¿Cómo funciona el algoritmo de planificación de disco C-SCAN (Circular SCAN) respecto a SCAN?",
+        options: [
+          "Atiende siempre la solicitud más cercana a la posición actual sin importar la dirección.",
+          "Desplaza la cabeza en un solo sentido atendiendo solicitudes hasta el extremo y regresa rápidamente al inicio sin atender peticiones en el retorno.",
+          "Atiende las peticiones estrictamente en orden de llegada (FIFO).",
+          "Mantiene la cabeza inmóvil y rota los platos en sentido inverso."
+        ],
+        correct: 1
+      },
+      {
+        q: "¿Qué técnica utilizan los controladores de disco modernos para sustituir un sector defectuoso sin alterar el orden lógico de los demás sectores?",
+        options: [
+          "Reasignación de sectores (sector sparing) o deslizamiento de sectores (sector slipping).",
+          "Paginación multinivel invertida.",
+          "Planificación Round-Robin con cuanto fijo.",
+          "Particionado de memoria fija."
+        ],
+        correct: 0
+      },
+      {
+        q: "¿Qué diferencia principal existe entre RAID 0, RAID 1 y RAID 5?",
+        options: [
+          "RAID 0 ofrece redundancia total; RAID 1 solo striping sin paridad; RAID 5 requiere exactamente 1 disco.",
+          "RAID 0 distribuye datos (striping) sin redundancia; RAID 1 duplica datos (mirroring); RAID 5 distribuye datos y paridad entre los discos.",
+          "RAID 5 es más lento en lectura que un único disquete magnético.",
+          "RAID 1 utiliza paridad distribuida y RAID 0 utiliza espejado completo."
+        ],
+        correct: 1
+      },
+      // Cap. 13: Sistemas de E/S
+      {
+        q: "¿Cuál es la ventaja del Acceso Directo a Memoria (DMA) frente a la E/S programada mediante sondeo (polling)?",
+        options: [
+          "Permite transferir bloques completos de datos directamente entre el controlador del dispositivo y la memoria principal sin intervención continua de la CPU.",
+          "Elimina la necesidad de tener controladores (drivers) en el sistema operativo.",
+          "Hace que la CPU espere activamente en un bucle verificando el bit de ocupado.",
+          "Impide que ocurran interrupciones hardware al finalizar la transferencia."
+        ],
+        correct: 0
+      },
+      {
+        q: "¿Cómo se clasifican los dispositivos de E/S según la unidad de transferencia de información en la interfaz del kernel?",
+        options: [
+          "Dispositivos de bloques (acceso por bloques direccionables, como discos) y dispositivos de caracteres (flujo secuencial de bytes, como teclados).",
+          "Dispositivos síncronos de registros y dispositivos virtuales de caché.",
+          "Dispositivos de modo usuario y dispositivos de espacio de intercambio.",
+          "Dispositivos primarios de ALU y dispositivos secundarios de TLB."
+        ],
+        correct: 0
+      },
+      {
+        q: "¿Qué función cumple el spooling (Simultaneous Peripheral Operations On-Line) en el subsistema de E/S del kernel?",
+        options: [
+          "Guardar temporalmente trabajos de salida en disco para dispositivos que solo atienden una petición a la vez, como una impresora.",
+          "Aumentar la frecuencia de reloj del procesador durante operaciones de red.",
+          "Borrar la caché de instrucciones cada vez que un proceso realiza una llamada al sistema.",
+          "Convertir dispositivos de bloques en memoria de solo lectura (ROM)."
+        ],
+        correct: 0
+      },
+      {
+        q: "Durante el ciclo de vida de una solicitud bloqueante read() desde disco, ¿qué sucede con el hilo solicitante y qué medidas mejoran el rendimiento global de E/S?",
+        options: [
+          "El hilo permanece activo en espera ocupada; se mejora aumentando los cambios de contexto.",
+          "El hilo pasa a estado bloqueado hasta que la interrupción del DMA lo despierta; el rendimiento mejora reduciendo copias de memoria y cambios de contexto.",
+          "El hilo pasa a estado zombi; el rendimiento mejora eliminando el controlador DMA.",
+          "El kernel reinicia el proceso tras cada sector leído."
+        ],
+        correct: 1
+      }
+    ];
+
+    // Estado de la aplicación
+    let examCode = "3";
+    let studentLegajo = "44444";
+    let isOfflineSimulated = false;
+    let currentQ = 0;
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    let timerSeconds = 20 * 60;
+    let timerInterval = null;
+
+    const screens = {
+      splash: document.getElementById("screen-splash"),
+      registro: document.getElementById("screen-registro"),
+      espera: document.getElementById("screen-espera"),
+      conexion: document.getElementById("screen-conexion"),
+      quiz: document.getElementById("screen-quiz"),
+      enviando: document.getElementById("screen-enviando"),
+      resultados: document.getElementById("screen-resultados")
+    };
+
+    function showScreen(name) {
+      Object.values(screens).forEach(s => s.classList.add("hidden"));
+      screens[name].classList.remove("hidden");
+    }
+
+    // 1. Splash -> Registro automático tras 2.2s
+    setTimeout(() => {
+      showScreen("registro");
+    }, 2200);
+
+    // 2. Registro
+    document.getElementById("reg-back").addEventListener("click", () => {
+      showScreen("splash");
+      setTimeout(() => showScreen("registro"), 1500);
+    });
+
+    document.getElementById("btn-reg-continuar").addEventListener("click", () => {
+      const cod = document.getElementById("inp-codigo").value.trim() || "3";
+      const leg1 = document.getElementById("inp-legajo").value.trim() || "44444";
+      const leg2 = document.getElementById("inp-legajo2").value.trim() || leg1;
+      const err = document.getElementById("reg-error");
+
+      if (leg1 !== leg2) {
+        err.textContent = "Los legajos ingresados no coinciden.";
+        err.classList.remove("hidden");
+        return;
+      }
+
+      err.classList.add("hidden");
+      examCode = cod;
+      studentLegajo = leg1;
+
+      document.getElementById("esp-legajo-title").textContent = `Legajo: ${studentLegajo}`;
+      document.getElementById("esp-tema-text").textContent = `Examen tema: ${examCode}`;
+      document.getElementById("esp-legajo-sub").textContent = `Legajo: ${studentLegajo}`;
+
+      showScreen("espera");
+
+      // 3. Sala de Espera -> Estado de Conexión tras 2.4s
+      setTimeout(() => {
+        resetConnectionScreen();
+        showScreen("conexion");
+      }, 2400);
+    });
+
+    document.getElementById("esp-back").addEventListener("click", () => {
+      showScreen("registro");
+    });
+
+    // 4. Estado de Conexión
+    function resetConnectionScreen() {
+      isOfflineSimulated = false;
+      const btnToggle = document.getElementById("btn-toggle-offline");
+      const pill = document.getElementById("conn-pill");
+      const dot = document.getElementById("conn-dot");
+      const pillText = document.getElementById("conn-pill-text");
+      const instText = document.getElementById("conn-inst-text");
+      const btnCont = document.getElementById("btn-conn-continuar");
+
+      btnToggle.innerHTML = "DESACTIVAR<br>INTERNET";
+      btnToggle.className = "big-action-btn big-red";
+      pill.className = "status-pill pill-red";
+      dot.className = "pill-dot dot-red";
+      pillText.textContent = "Conectado (WiFi)";
+      instText.textContent = "Tienes conexión a internet activa. Para continuar al examen, debes desactivar WiFi y datos móviles. El botón estará deshabilitado mientras tengas internet.";
+      btnCont.disabled = true;
+      btnCont.classList.remove("ready");
+      btnCont.textContent = "Desactiva internet para Continuar";
+    }
+
+    document.getElementById("btn-toggle-offline").addEventListener("click", () => {
+      isOfflineSimulated = true;
+      const btnToggle = document.getElementById("btn-toggle-offline");
+      const pill = document.getElementById("conn-pill");
+      const dot = document.getElementById("conn-dot");
+      const pillText = document.getElementById("conn-pill-text");
+      const instText = document.getElementById("conn-inst-text");
+      const btnCont = document.getElementById("btn-conn-continuar");
+
+      btnToggle.innerHTML = "INTERNET<br>DESACTIVADO";
+      btnToggle.className = "big-action-btn big-green";
+      pill.className = "status-pill pill-green";
+      dot.className = "pill-dot dot-green";
+      pillText.textContent = "Sin Conexión (Offline verificado)";
+      instText.textContent = "Modo sin conexión verificado correctamente. Ya puedes iniciar tu examen.";
+      btnCont.disabled = false;
+      btnCont.classList.add("ready");
+      btnCont.textContent = "Continuar al Examen";
+    });
+
+    document.getElementById("btn-conn-continuar").addEventListener("click", () => {
+      if (!isOfflineSimulated) return;
+      startQuiz();
+    });
+
+    // 5. Examen (Quiz)
+    function startQuiz() {
+      currentQ = 0;
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      timerSeconds = 20 * 60;
+      updateTimerDisplay();
+
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+          finishQuiz();
+        }
+      }, 1000);
+
+      renderQuizQuestion();
+      showScreen("quiz");
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+      const secs = String(timerSeconds % 60).padStart(2, "0");
+      document.getElementById("quiz-timer").textContent = `${mins}:${secs}`;
+    }
+
+    function renderQuizQuestion() {
+      const item = QUESTIONS[currentQ];
+      document.getElementById("quiz-progress-label").textContent = `Pregunta ${currentQ + 1} de ${QUESTIONS.length}`;
+      const pct = ((currentQ + 1) / QUESTIONS.length) * 100;
+      document.getElementById("quiz-progress-fill").style.width = `${pct}%`;
+
+      document.getElementById("quiz-q-title").textContent = item.q;
+      const optContainer = document.getElementById("quiz-options");
+      optContainer.innerHTML = "";
+
+      item.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-opt-btn" + (userAnswers[currentQ] === idx ? " selected" : "");
+        btn.textContent = optText;
+        btn.addEventListener("click", () => {
+          userAnswers[currentQ] = idx;
+          renderQuizQuestion();
+        });
+        optContainer.appendChild(btn);
+      });
+
+      document.getElementById("btn-quiz-ant").disabled = currentQ === 0;
+      document.getElementById("btn-quiz-sig").disabled = currentQ === QUESTIONS.length - 1;
+    }
+
+    document.getElementById("btn-quiz-ant").addEventListener("click", () => {
+      if (currentQ > 0) {
+        currentQ--;
+        renderQuizQuestion();
+      }
+    });
+
+    document.getElementById("btn-quiz-sig").addEventListener("click", () => {
+      if (currentQ < QUESTIONS.length - 1) {
+        currentQ++;
+        renderQuizQuestion();
+      }
+    });
+
+    document.getElementById("btn-quiz-finish").addEventListener("click", () => {
+      finishQuiz();
+    });
+
+    // 6. Enviando Respuestas
+    function finishQuiz() {
+      if (timerInterval) clearInterval(timerInterval);
+      const answeredCount = userAnswers.filter(v => v !== null).length;
+
+      document.getElementById("sum-examen").textContent = `Examen: ${examCode}`;
+      document.getElementById("sum-estudiante").textContent = `Estudiante: ${studentLegajo}`;
+      document.getElementById("sum-respuestas").textContent = `Respuestas: ${answeredCount} de ${QUESTIONS.length}`;
+
+      const btnAct = document.getElementById("btn-activar-internet");
+      const pill = document.getElementById("send-pill");
+      const dot = document.getElementById("send-dot");
+      const pillText = document.getElementById("send-pill-text");
+      const line1 = document.getElementById("sync-line-1");
+      const line2 = document.getElementById("sync-line-2");
+      const successBlock = document.getElementById("sent-success-block");
+
+      btnAct.classList.remove("hidden");
+      pill.className = "status-pill pill-red";
+      dot.className = "pill-dot dot-red";
+      pillText.textContent = "Sin Conexión";
+      line1.innerHTML = `<span>⏳</span><span>Esperando conexión a internet...</span>`;
+      line2.innerHTML = `<span>Estado: Preparando...</span>`;
+      successBlock.classList.add("hidden");
+
+      showScreen("enviando");
+    }
+
+    document.getElementById("btn-activar-internet").addEventListener("click", () => {
+      const btnAct = document.getElementById("btn-activar-internet");
+      const pill = document.getElementById("send-pill");
+      const dot = document.getElementById("send-dot");
+      const pillText = document.getElementById("send-pill-text");
+      const line1 = document.getElementById("sync-line-1");
+      const line2 = document.getElementById("sync-line-2");
+      const successBlock = document.getElementById("sent-success-block");
+
+      btnAct.classList.add("hidden");
+      pill.className = "status-pill pill-green";
+      dot.className = "pill-dot dot-green";
+      pillText.textContent = "Conectado (WiFi)";
+      line1.innerHTML = `<span>✅</span><span>Conexión verificada - Enviando respuestas...</span>`;
+      line2.innerHTML = `<span>Estado: Enviado ✓</span>`;
+      successBlock.classList.remove("hidden");
+
+      setTimeout(() => {
+        showResultsScreen();
+      }, 2200);
+    });
+
+    // 7. Resultados tras Redirección
+    function showResultsScreen() {
+      let score = 0;
+      const reviewList = document.getElementById("review-list");
+      reviewList.innerHTML = "";
+
+      QUESTIONS.forEach((item, idx) => {
+        const chosen = userAnswers[idx];
+        const isOk = chosen === item.correct;
+        if (isOk) score++;
+
+        const div = document.createElement("div");
+        div.className = "review-item " + (isOk ? "ok" : "bad");
+        div.innerHTML = `
+          <div style="font-weight:700; color:#222428; margin-bottom:4px;">${idx + 1}. ${item.q}</div>
+          <div style="color:${isOk ? '#2E9E47' : '#F43628'}; font-weight:600;">
+            Tu respuesta: ${chosen !== null ? item.options[chosen] : "Sin responder"}
+          </div>
+          ${!isOk ? `<div style="color:#2E9E47; margin-top:2px;">Correcta: ${item.options[item.correct]}</div>` : ""}
+        `;
+        reviewList.appendChild(div);
+      });
+
+      document.getElementById("res-header-sub").textContent = `Legajo: ${studentLegajo} • Examen tema: ${examCode}`;
+      document.getElementById("res-score").textContent = `${score} / ${QUESTIONS.length}`;
+      document.getElementById("res-detail").textContent = `Respuestas correctas sobre ${QUESTIONS.length} preguntas`;
+
+      showScreen("resultados");
+    }
+
+    document.getElementById("btn-restart-all").addEventListener("click", () => {
+      showScreen("registro");
+    });
+  </script>
+</body>
+</html>
